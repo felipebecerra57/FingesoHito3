@@ -1,15 +1,13 @@
-package com.example.demo.Entity;
+package com.example.demo.Entity.usuario;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Data
-@Table(name = "Usuario")
-public class Usuario {
+@Table(name = "usuarioEntity")
+public class usuarioEntity {
     @Id
     @Column(name = "nombre", length = 80)
     private String nombre;
